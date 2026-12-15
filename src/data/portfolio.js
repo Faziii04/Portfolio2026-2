@@ -8,7 +8,7 @@ export const PROFILE = {
   handle: 'Faziii04',
   githubUrl: 'https://github.com/Faziii04',
   location: 'Sucre, Bolivia',
-  origin: 'Criado en Buenos Aires, Argentina',
+  origin: 'Sucre, Bolivia',
   role: 'Estudiante de 4.º semestre de Ingeniería de Sistemas Informáticos',
   university: 'Universidad Privada del Valle (UNIVALLE)',
   universityShort: 'UNIVALLE · Sucre, Bolivia',
