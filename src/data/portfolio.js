@@ -1,36 +1,35 @@
+import silentWoodsImg from '../media/silent-woods.jpg'
+import bajoCeroImg from '../media/bajocero.jpg'
+import iotHubImg from '../media/iot-hub.jpg'
+
 export const PROFILE = {
   fullName: 'Daniel Santiago Zambrana Gonzales',
   preferredName: 'Santiago',
   handle: 'Faziii04',
   githubUrl: 'https://github.com/Faziii04',
   location: 'Sucre, Bolivia',
-  origin: 'Criado originalmente en Buenos Aires, Argentina',
-  role: 'Estudiante de 4.º semestre de Ingeniería de Sistemas',
-  degree: 'Ingeniería de Sistemas Informáticos',
+  origin: 'Criado en Buenos Aires, Argentina',
+  role: 'Estudiante de 4.º semestre de Ingeniería de Sistemas Informáticos',
   university: 'Universidad Privada del Valle (UNIVALLE)',
   universityShort: 'UNIVALLE · Sucre, Bolivia',
-  statusNote:
-    'Proyectos independientes y académicos de ingeniería de software — construyendo sistemas completos antes de dar el salto al ámbito corporativo.',
+  bio:
+    'Estudiante de 4.º semestre en UNIVALLE. Sin experiencia laboral corporativa formal todavía, enfocado en construir proyectos independientes y académicos de extremo a extremo — desde APIs en tiempo real y sistemas IoT hasta desarrollo 2D en Unity.',
   philosophy:
     'Código limpio, minimalista y sin comentarios, con el mínimo de dependencias externas.',
   languages: [
-    { name: 'Español', level: 'Nativo', code: 'ES' },
-    { name: 'Inglés', level: 'C1 Avanzado', code: 'EN' },
-    { name: 'Chino mandarín', level: 'Básico', code: 'ZH' },
-    { name: 'Darija argelino', level: 'Básico', code: 'DZ' },
+    { name: 'Español', level: 'Nativo' },
+    { name: 'Inglés', level: 'C1 Avanzado' },
   ],
   certifications: [
     {
       title: 'Cisco CCNA',
       status: 'En preparación',
       detail: 'Prácticas de enrutamiento y conmutación por CLI en Cisco Packet Tracer.',
-      tag: 'Redes',
     },
     {
       title: 'AWS Certified Solutions Architect – Associate',
-      status: 'Explorando patrones',
+      status: 'En preparación',
       detail: 'Estudio de arquitectura en la nube y asistencia al AWS Community Day Bolivia 2026.',
-      tag: 'Cloud',
     },
   ],
 }
@@ -53,9 +52,9 @@ export const SKILL_GROUPS = [
   {
     id: 'backend',
     label: 'Backend y APIs',
-    summary: 'Servicios REST y arquitecturas de transmisión de eventos en tiempo real.',
+    summary: 'Servicios REST y transmisión de eventos en tiempo real.',
     items: [
-      'ASP.NET Core (APIs REST)',
+      'ASP.NET Core (REST APIs)',
       'Server-Sent Events (SSE)',
       'Node.js',
       'Express.js',
@@ -66,7 +65,7 @@ export const SKILL_GROUPS = [
   {
     id: 'databases',
     label: 'Bases de Datos y Almacenamiento',
-    summary: 'Modelado relacional, PL/SQL y almacenamiento de objetos compatible con S3.',
+    summary: 'Modelado relacional, PL/SQL y almacenamiento compatible con S3.',
     items: [
       'PostgreSQL',
       'Supabase (BD + almacenamiento S3)',
@@ -79,7 +78,7 @@ export const SKILL_GROUPS = [
   {
     id: 'embedded',
     label: 'Videojuegos y Embebidos / IoT',
-    summary: 'Pipelines de renderizado 2D, microcontroladores y enlaces seriales con hardware.',
+    summary: 'Renderizado 2D, microcontroladores e integración serial con hardware.',
     items: [
       'Unity 6 (C#, URP 2D)',
       'C++',
@@ -113,56 +112,43 @@ export const SKILL_GROUPS = [
 export const PROJECTS = [
   {
     id: 'silent-woods',
-    index: '01',
     title: 'Silent Woods',
     subtitle: 'Videojuego 2D de Survival Horror y Acción',
-    domain: 'Desarrollo de Videojuegos',
-    platform: 'WebGL (itch.io)',
+    meta: 'Desarrollo de Videojuegos · WebGL (itch.io)',
+    image: silentWoodsImg,
+    imageAlt: 'Bosque con neblina representando la atmósfera de Silent Woods',
     stack: ['Unity 6', 'C#', 'URP 2D', 'WebGL'],
     summary:
-      'Videojuego 2D pixel-art top-down de survival horror y acción de 5 capítulos ambientado en la Europa medieval del siglo XIV.',
+      'Videojuego 2D pixel-art top-down de 5 capítulos ambientado en la Europa medieval del siglo XIV.',
     details: [
-      'Protagonizado por un leñador acompañado de un Golden Retriever recorriendo regiones boscosas oscuras e interconectadas.',
-      'Combate táctico con hacha, piedras y ballesta combinado con exploración no lineal por capítulos.',
-      'Sistema personalizado de ordenamiento 2.5D en el eje Y para oclusión precisa de profundidad frente a árboles, muros y entidades.',
-      'Arquitectura núcleo orientada a objetos (POO) optimizada y compilada para distribución WebGL en itch.io.',
+      'Protagonista leñador acompañado por un Golden Retriever en una exploración no lineal.',
+      'Combate con hacha, piedras y ballesta.',
+      'Sistema propio de ordenamiento de sprites 2.5D en el eje Y y arquitectura núcleo POO compilada para WebGL.',
     ],
-    highlights: [
-      { label: 'Alcance', value: '5 Capítulos' },
-      { label: 'Ambientación', value: 'Europa Siglo XIV' },
-      { label: 'Renderizado', value: 'URP 2D + Y-Sort' },
-    ],
-    previewType: 'ysort',
   },
   {
     id: 'bajocero',
-    index: '02',
     title: 'BajoCero',
     subtitle: 'Backend de Pedidos y Logística en Tiempo Real',
-    domain: 'Backend y Cloud',
-    platform: 'Render + Supabase',
+    meta: 'Backend y Cloud · Render + Supabase',
+    image: bajoCeroImg,
+    imageAlt: 'Racks de servidores representando la infraestructura backend de BajoCero',
     stack: ['ASP.NET Core', 'Server-Sent Events (SSE)', 'Supabase S3 Storage', 'Render'],
     summary:
-      'Backend ligero de logística que transmite la ubicación de pedidos en tiempo real mediante SSE junto con almacenamiento de archivos compatible con S3.',
+      'Servicio backend ligero para seguimiento en vivo de pedidos mediante SSE y carga de archivos multimedia en almacenamiento compatible con S3.',
     details: [
-      'Implementa seguimiento unidireccional de pedidos en tiempo real con baja sobrecarga mediante Server-Sent Events (SSE) en ASP.NET Core.',
-      'Integra almacenamiento de objetos compatible con S3 en Supabase para carga y gestión de archivos multimedia.',
-      'Endpoints REST y de streaming listos para despliegue en Render.',
+      'Streaming unidireccional de ubicación de pedidos con Server-Sent Events (SSE) sobre ASP.NET Core.',
+      'Almacenamiento de archivos y comprobantes en buckets compatibles con S3 mediante Supabase.',
+      'Desplegado en Render.',
     ],
-    highlights: [
-      { label: 'Transporte', value: 'HTTP / SSE' },
-      { label: 'Almacenamiento', value: 'Supabase S3' },
-      { label: 'Motor', value: 'ASP.NET Core' },
-    ],
-    previewType: 'sse',
   },
   {
     id: 'iot-hubs',
-    index: '03',
     title: 'Hubs IoT de Seguridad Multicámara y Sensores',
-    subtitle: 'Telemetría y Streaming en Borde Distribuido',
-    domain: 'Embebidos e IoT',
-    platform: 'Hardware + Express',
+    subtitle: 'Telemetría y Streaming en Borde',
+    meta: 'Embebidos e IoT · Hardware + Express',
+    image: iotHubImg,
+    imageAlt: 'Placa electrónica y microcontrolador representando los prototipos IoT',
     stack: [
       'ESP32-CAM',
       'Arduino Uno',
@@ -174,17 +160,11 @@ export const PROJECTS = [
       'SSE',
     ],
     summary:
-      'Doble sistema de hardware: un prototipo de seguridad multicámara con transmisión de eventos y un hub ambiental conectado por puerto serial.',
+      'Prototipo de seguridad multicámara con transmisión de eventos en vivo y estación ambiental conectada por puerto serial.',
     details: [
-      'Prototipo de seguridad multicámara con módulos ESP32-CAM transmitiendo eventos por WebSockets/SSE hacia un backend alojado en Express.',
-      'Hub de monitoreo ambiental con sensores DHT11 (temperatura/humedad), MQ-2 (gas/humo) y FC-28 (humedad del suelo).',
-      'Nodos Arduino Uno y ESP8266 envían lecturas en bruto hacia una Raspberry Pi 4 mediante integración serial en Python.',
+      'Módulos ESP32-CAM transmitiendo eventos por WebSockets/SSE hacia un backend en Express.',
+      'Sensores ambientales DHT11, MQ-2 y FC-28 integrados mediante Arduino Uno y ESP8266.',
+      'Lectura y registro serial en Raspberry Pi 4 con Python.',
     ],
-    highlights: [
-      { label: 'Sensores', value: 'DHT11 · MQ-2 · FC-28' },
-      { label: 'Puente', value: 'Serial Python / RPi 4' },
-      { label: 'Protocolos', value: 'WebSockets y SSE' },
-    ],
-    previewType: 'iot',
   },
 ]

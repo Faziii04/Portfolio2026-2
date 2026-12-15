@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { PROFILE, PROJECTS, SKILL_GROUPS } from './data/portfolio'
-import { ProjectPreview } from './components/ProjectPreviews'
+import fotoMia from './media/fotoMia.jpg'
+import heroHorizon from './media/hero-horizon.jpg'
 import {
   ArrowUpRightIcon,
   CloseIcon,
@@ -12,7 +13,7 @@ import {
 
 const NAV_ITEMS = [
   { id: 'projects', label: 'Proyectos' },
-  { id: 'stack', label: 'Stack Técnico' },
+  { id: 'stack', label: 'Tecnologías' },
   { id: 'background', label: 'Formación' },
   { id: 'contact', label: 'Contacto' },
 ]
@@ -20,9 +21,9 @@ const NAV_ITEMS = [
 function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('portfolio-theme') || 'dark'
+      return localStorage.getItem('portfolio-style-theme') || 'light'
     } catch {
-      return 'dark'
+      return 'light'
     }
   })
   const [activeGroup, setActiveGroup] = useState('all')
@@ -31,7 +32,7 @@ function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     try {
-      localStorage.setItem('portfolio-theme', theme)
+      localStorage.setItem('portfolio-style-theme', theme)
     } catch {
       return
     }
@@ -43,14 +44,12 @@ function App() {
       : SKILL_GROUPS.filter((group) => group.id === activeGroup)
 
   return (
-    <div className="app-shell">
-      <div className="grid-backdrop" aria-hidden="true" />
-
+    <div>
       <header className="topbar">
         <div className="topbar-inner">
           <a href="#top" className="brand">
-            <span className="brand-mark">F</span>
-            <span>{PROFILE.handle}</span>
+            <span className="brand-mark">SZ</span>
+            <span>Santiago Zambrana</span>
           </a>
 
           <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Navegación principal">
@@ -80,11 +79,11 @@ function App() {
             <button
               type="button"
               className="icon-btn"
-              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              aria-label={`Cambiar a tema ${theme === 'dark' ? 'claro' : 'oscuro'}`}
+              onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+              aria-label={`Cambiar a tema ${theme === 'light' ? 'oscuro' : 'claro'}`}
               title="Cambiar tema"
             >
-              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              {theme === 'light' ? <MoonIcon /> : <SunIcon />}
             </button>
             <button
               type="button"
@@ -99,105 +98,92 @@ function App() {
         </div>
       </header>
 
-      <main id="top" className="container">
-        <section className="hero">
-          <div className="hero-eyebrow">
-            <span className="status-dot" aria-hidden="true" />
-            <span>{PROFILE.role} · {PROFILE.universityShort}</span>
-          </div>
+      <section id="top" className="hero-banner">
+        <img
+          src={heroHorizon}
+          alt=""
+          className="hero-bg"
+          aria-hidden="true"
+        />
+        <div className="hero-scrim" aria-hidden="true" />
 
-          <div className="hero-grid">
-            <div>
-              <h1 className="hero-title">
-                Hola, soy {PROFILE.preferredName} — construyendo{' '}
-                <span className="hero-title-serif">sistemas ligeros</span> desde hardware IoT hasta backends web.
-              </h1>
-              <p className="hero-lead">
-                {PROFILE.fullName} ({PROFILE.handle}). Estudiante de {PROFILE.degree} en la{' '}
-                {PROFILE.university}. {PROFILE.statusNote}
-              </p>
+        <div className="container hero-inner">
+          <div>
+            <p className="hero-role">
+              {PROFILE.role} · {PROFILE.universityShort}
+            </p>
 
-              <div className="hero-cta-row">
-                <a href="#projects" className="btn btn-primary">
-                  Ver proyectos destacados
-                  <ArrowUpRightIcon />
-                </a>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary"
-                >
-                  <GithubIcon />
-                  github.com/{PROFILE.handle}
-                </a>
-              </div>
+            <h1 className="hero-title">{PROFILE.fullName}</h1>
+            <p className="hero-lead">{PROFILE.bio}</p>
 
-              <div className="philosophy-bar">
-                <span className="philosophy-label">FILOSOFÍA</span>
-                <span>{PROFILE.philosophy}</span>
-              </div>
+            <div className="hero-facts">
+              <span>
+                <strong>Ubicación:</strong> {PROFILE.location} ({PROFILE.origin})
+              </span>
+              <span>
+                <strong>GitHub:</strong> @{PROFILE.handle}
+              </span>
             </div>
 
-            <aside className="spec-card" aria-label="Resumen del perfil">
-              <div className="spec-card-header">
-                <span>PERFIL.SPEC</span>
-                <span>@{PROFILE.handle}</span>
-              </div>
-              <div className="spec-rows">
-                <div className="spec-row">
-                  <span className="spec-key">Nombre</span>
-                  <span className="spec-val">
-                    {PROFILE.fullName}
-                    <span className="spec-sub">Conocido como {PROFILE.preferredName}</span>
-                  </span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">Ubicación</span>
-                  <span className="spec-val">
-                    {PROFILE.location}
-                    <span className="spec-sub">{PROFILE.origin}</span>
-                  </span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">Académico</span>
-                  <span className="spec-val">
-                    UNIVALLE (4.º semestre)
-                    <span className="spec-sub">{PROFILE.degree}</span>
-                  </span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-key">Enfoque</span>
-                  <span className="spec-val">
-                    APIs · Streaming en tiempo real · IoT · Unity 2D
-                  </span>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section id="projects" className="section">
-          <div className="section-header">
-            <div>
-              <span className="section-kicker">01 / Proyectos Destacados</span>
-              <h2 className="section-title">Ingeniería Aplicada</h2>
+            <div className="hero-cta-row">
+              <a href="#projects" className="btn btn-light">
+                Ver proyectos
+                <ArrowUpRightIcon />
+              </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline-light"
+              >
+                <GithubIcon />
+                github.com/{PROFILE.handle}
+              </a>
             </div>
-            <p className="section-note">
-              Sistemas independientes y académicos que abarcan arquitectura de videojuegos en Unity 6, backends de streaming en ASP.NET Core y telemetría con microcontroladores. Cada tarjeta incluye una vista técnica interactiva.
+
+            <p className="hero-philosophy">
+              Enfoque técnico: {PROFILE.philosophy}
             </p>
           </div>
 
-          <div className="projects-list">
+          <aside className="portrait-card">
+            <div className="portrait-frame">
+              <img
+                src={fotoMia}
+                alt="Retrato de Daniel Santiago Zambrana Gonzales"
+                className="portrait-img"
+              />
+            </div>
+            <div className="portrait-caption">
+              <span className="portrait-name">{PROFILE.preferredName} Zambrana</span>
+              <span className="portrait-detail">Sucre · UNIVALLE</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <main className="container">
+        <section id="projects" className="section">
+          <div className="section-header">
+            <h2 className="section-title">Proyectos</h2>
+            <p className="section-note">
+              Trabajos académicos e independientes en videojuegos 2D, backends en tiempo real e integración de hardware IoT.
+            </p>
+          </div>
+
+          <div className="projects-grid">
             {PROJECTS.map((project) => (
               <article key={project.id} className="project-card">
-                <div>
-                  <div className="project-meta-top">
-                    <span className="project-index">{project.index}</span>
-                    <span className="pill">{project.domain}</span>
-                    <span className="pill">{project.platform}</span>
-                  </div>
+                <div className="project-media">
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    className="project-img"
+                  />
+                </div>
 
+                <div className="project-content">
+                  <p className="project-meta">{project.meta}</p>
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-subtitle">{project.subtitle}</p>
                   <p className="project-summary">{project.summary}</p>
@@ -208,15 +194,6 @@ function App() {
                     ))}
                   </ul>
 
-                  <div className="highlights-grid">
-                    {project.highlights.map((item) => (
-                      <div key={item.label} className="highlight-box">
-                        <span className="highlight-label">{item.label}</span>
-                        <span className="highlight-value">{item.value}</span>
-                      </div>
-                    ))}
-                  </div>
-
                   <div className="tag-row">
                     {project.stack.map((tech) => (
                       <span key={tech} className="tag">
@@ -225,8 +202,6 @@ function App() {
                     ))}
                   </div>
                 </div>
-
-                <ProjectPreview type={project.previewType} />
               </article>
             ))}
           </div>
@@ -234,12 +209,9 @@ function App() {
 
         <section id="stack" className="section">
           <div className="section-header">
-            <div>
-              <span className="section-kicker">02 / Habilidades Técnicas y Stack</span>
-              <h2 className="section-title">Herramientas por Dominio</h2>
-            </div>
+            <h2 className="section-title">Tecnologías y Herramientas</h2>
             <p className="section-note">
-              Experiencia práctica desde React, C# WPF y ASP.NET Core hasta bases de datos relacionales, servidores Linux/Windows y microcontroladores embebidos.
+              Stack utilizado entre desarrollo web, aplicaciones de escritorio, APIs, bases de datos, servidores y microcontroladores.
             </p>
           </div>
 
@@ -251,7 +223,7 @@ function App() {
               className={`filter-pill ${activeGroup === 'all' ? 'active' : ''}`}
               onClick={() => setActiveGroup('all')}
             >
-              Todos los dominios
+              Todas
             </button>
             {SKILL_GROUPS.map((group) => (
               <button
@@ -288,18 +260,15 @@ function App() {
 
         <section id="background" className="section">
           <div className="section-header">
-            <div>
-              <span className="section-kicker">03 / Formación e Idiomas</span>
-              <h2 className="section-title">Certificaciones, Redes y Contexto</h2>
-            </div>
+            <h2 className="section-title">Formación e Idiomas</h2>
             <p className="section-note">
-              Fortaleciendo fundamentos de infraestructura y redes junto con comunicación multicultural.
+              Preparación en redes y arquitectura en la nube, junto con formación académica actual.
             </p>
           </div>
 
           <div className="about-grid">
             <div className="info-panel">
-              <h3 className="info-panel-title">Certificaciones y Capacitación</h3>
+              <h3 className="info-panel-title">Certificaciones</h3>
               <div className="cert-list">
                 {PROFILE.certifications.map((cert) => (
                   <div key={cert.title} className="cert-item">
@@ -314,19 +283,17 @@ function App() {
             </div>
 
             <div className="info-panel">
-              <h3 className="info-panel-title">Idiomas y Trayectoria</h3>
+              <h3 className="info-panel-title">Idiomas y Estado Académico</h3>
               <div className="lang-grid">
                 {PROFILE.languages.map((lang) => (
                   <div key={lang.name} className="lang-card">
-                    <span className="lang-code">{lang.code}</span>
                     <span className="lang-name">{lang.name}</span>
                     <span className="lang-level">{lang.level}</span>
                   </div>
                 ))}
               </div>
               <div className="academic-callout">
-                <strong>Transparencia académica:</strong> Actualmente curso el 4.º semestre en{' '}
-                {PROFILE.university}. Aún no cuento con experiencia laboral corporativa formal — mi enfoque está puesto en consolidar arquitectura de software real mediante proyectos independientes y universitarios.
+                Cursando el 4.º semestre en {PROFILE.university} ({PROFILE.location}). Aún sin experiencia corporativa formal; portafolio centrado en proyectos propios y universitarios.
               </div>
             </div>
           </div>
@@ -335,26 +302,26 @@ function App() {
         <footer id="contact" className="footer">
           <div className="footer-card">
             <div>
-              <h2 className="footer-title">Seguí mi trabajo en GitHub</h2>
+              <h2 className="footer-title">Contacto</h2>
               <p className="footer-sub">
-                {PROFILE.fullName} · {PROFILE.location} · Abierto a colaboraciones académicas, pasantías y conversaciones sobre ingeniería de sistemas.
+                {PROFILE.fullName} · {PROFILE.location}
               </p>
             </div>
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-primary"
+              className="btn btn-dark"
             >
               <GithubIcon />
-              Visitar github.com/{PROFILE.handle}
+              github.com/{PROFILE.handle}
               <ArrowUpRightIcon />
             </a>
           </div>
 
           <div className="footer-bottom">
-            <span>{PROFILE.preferredName} ({PROFILE.handle}) · {PROFILE.universityShort}</span>
-            <span>Sin dependencias externas adicionales · Construido con React + Vite</span>
+            <span>{PROFILE.preferredName} Zambrana ({PROFILE.handle}) · {PROFILE.universityShort}</span>
+            <span>React + Vite</span>
           </div>
         </footer>
       </main>
